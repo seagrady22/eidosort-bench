@@ -11,12 +11,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [macos-14, ubuntu-latest]
+        os: [ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
       - name: Compile all benchmarks
         run: make all
-      - name: Smoke-run N-Lambdaphone & Binning benchmarks
-        if: runner.os == 'macOS'
-        run: |
-          ./build/backhaul_sort_bench
+      - name: Smoke-run Backhaul Radix benchmark
+        run: ./build/backhaul_sort_bench
