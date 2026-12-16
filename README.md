@@ -4,6 +4,8 @@
 
 A companion laboratory to [Prism](https://prismhz.dev) exploring how **frequency-domain / structural probes** ("Lambdaphones") and **exact/cascaded binning** beat general-purpose comparison sorts (`std::sort`, ARM64 NEON SIMD bitonic/merge networks, Circle Sort) across real-world structured and random integer workloads — with bit-exact verification (`got == std::sort`) and lossless fallback on adversarial inputs.
 
+> **Full Theory, Hardware Physics & Layman's Guide:** See [`docs/SORTING_NOTES.md`](docs/SORTING_NOTES.md) for the complete reference covering Exact Binning → Cascade, Apple M1 Max L1/TLB limits, the 5 regimes that break Cascade (Fusion/SWAR, Entropy/Runs, vEB Prefix-Jump, 11-bit Cache Radix, and the open Word-RAM $O(N)$ problem), and worked `[1, 2, 3, 4]` / `[1, 4, 2, 3]` examples.
+
 ---
 
 ## Quick Start
