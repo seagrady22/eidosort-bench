@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    name: Build C++20 benchmarks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [macos-14, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile all benchmarks
+        run: make all
+      - name: Smoke-run N-Lambdaphone & Binning benchmarks
+        if: runner.os == 'macOS'
+        run: |
+          ./build/backhaul_sort_bench
