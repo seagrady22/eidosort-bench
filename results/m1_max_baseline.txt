@@ -3,40 +3,40 @@
 === N-LAMBDAPHONE SORT BENCHMARK (N=2000000 uint64, MEDIAN of 5 reps, -O2, 1T, M1 Max) ===
 Dataset              | std:sort |   stable |   Radix8 |  Radix11 |   Eido-4 | Lambda-5 | Lambda16 | Regime / Lift vs Best Base  
 -------------------------------------------------------------------------------------------------------------------------------
-uniform_u64          | 118.39ms |  51.83ms |  22.91ms |  17.38ms |  17.40ms |  17.69ms |  18.33ms | Radix11        0.98x (p5=4.0us)
-timestamps_us_7d     | 119.10ms |  48.30ms |  42.63ms |  31.79ms |  11.86ms |  11.92ms |  11.98ms | ActiveRadix    2.67x (p5=2.9us)
-gps_packed_1m        | 118.70ms |  52.79ms |  42.49ms |  28.35ms |  11.63ms |  11.79ms |  11.73ms | ActiveRadix    2.41x (p5=3.2us)
-few_unique_32        |  30.48ms |  72.44ms |  64.80ms |  47.76ms |   3.61ms |   2.32ms |   2.36ms | MagneticSnap   13.16x (p5=2.1us)
-nearly_sorted        |   8.56ms |  30.79ms |  47.06ms |  37.94ms |   1.16ms |   1.15ms |   1.20ms | ViscousLaminar 7.44x (p5=2.8us)
-interleaved_2streams |  35.37ms |  37.48ms |  25.14ms |  17.82ms |  17.62ms |   5.25ms |   5.25ms | SpectralMerge  3.40x (p5=7.1us)
-interleaved_8streams |  64.36ms |  34.38ms |  42.68ms |  30.39ms |  11.79ms |  11.65ms |  11.80ms | ActiveRadix    2.61x (p5=3.2us)
-adversarial_trap     | 117.55ms |  52.19ms |  23.59ms |  17.45ms |  17.94ms |  19.06ms |  19.00ms | Radix11        0.92x (p5=4.1us)
+uniform_u64          | 119.07ms |  51.88ms |  23.39ms |  17.64ms |  17.69ms |  18.09ms |  17.35ms | Radix11        0.98x (p5=3.8us)
+timestamps_us_7d     | 118.95ms |  48.03ms |  43.14ms |  29.51ms |  12.00ms |  11.81ms |  12.05ms | ActiveRadix    2.50x (p5=3.0us)
+gps_packed_1m        | 124.78ms |  52.68ms |  40.28ms |  28.56ms |  11.31ms |  11.17ms |  11.68ms | ActiveRadix    2.56x (p5=2.7us)
+few_unique_32        |  30.83ms |  72.08ms |  64.04ms |  46.77ms |   2.28ms |   2.27ms |   2.23ms | MagneticSnap   13.57x (p5=13.2us)
+nearly_sorted        |   8.79ms |  30.65ms |  45.90ms |  35.38ms |   1.15ms |   1.14ms |   1.16ms | ViscousLaminar 7.69x (p5=2.2us)
+interleaved_2streams |  34.64ms |  36.39ms |  23.16ms |  17.49ms |  17.10ms |   5.24ms |   5.41ms | SpectralMerge  3.34x (p5=2.8us)
+interleaved_8streams |  63.07ms |  33.56ms |  40.63ms |  29.13ms |  11.32ms |  11.13ms |  11.39ms | ActiveRadix    2.62x (p5=3.5us)
+adversarial_trap     | 114.72ms |  50.94ms |  22.79ms |  16.98ms |  17.19ms |  16.76ms |  18.07ms | Radix11        1.01x (p5=6.5us)
 
 === SMALL-ARRAY PROBE OVERHEAD KNEE (N=4,096 uint64, 500 reps) ===
-  Baseline Radix11(4,096) median = 58.79 us
-  N_lambdaphones= 1 -> avg probe =   0.30 us (0.51% of Radix11-4K)
-  N_lambdaphones= 2 -> avg probe =   0.40 us (0.68% of Radix11-4K)
-  N_lambdaphones= 4 -> avg probe =   0.66 us (1.13% of Radix11-4K)
-  N_lambdaphones= 5 -> avg probe =   0.68 us (1.15% of Radix11-4K)
-  N_lambdaphones= 8 -> avg probe =   2.08 us (3.54% of Radix11-4K)
-  N_lambdaphones=12 -> avg probe =   3.84 us (6.54% of Radix11-4K)
-  N_lambdaphones=16 -> avg probe =   5.63 us (9.58% of Radix11-4K)
+  Baseline Radix11(4,096) median = 58.96 us
+  N_lambdaphones= 1 -> avg probe =   0.31 us (0.52% of Radix11-4K)
+  N_lambdaphones= 2 -> avg probe =   0.39 us (0.67% of Radix11-4K)
+  N_lambdaphones= 4 -> avg probe =   0.65 us (1.10% of Radix11-4K)
+  N_lambdaphones= 5 -> avg probe =   0.65 us (1.10% of Radix11-4K)
+  N_lambdaphones= 8 -> avg probe =   2.03 us (3.45% of Radix11-4K)
+  N_lambdaphones=12 -> avg probe =   4.06 us (6.89% of Radix11-4K)
+  N_lambdaphones=16 -> avg probe =   5.84 us (9.90% of Radix11-4K)
 
 >>> 2/3 Backhaul 1-Sweep LSD Radix Benchmark
 ./build/backhaul_sort_bench
 === Uniform 32-bit keys (N=20000000, 76 MB) ===
-  std::sort (introsort)          : 1390.4 ms
-  LSD Radix (standard, deadhead) : 114.978 ms
-  LSD Radix (backhaul pipelined) : 115.01 ms
-  LSD Radix (backhaul 1-sweep)   : 106.387 ms
+  std::sort (introsort)          : 1362.4 ms
+  LSD Radix (standard, deadhead) : 114.013 ms
+  LSD Radix (backhaul pipelined) : 103.648 ms
+  LSD Radix (backhaul 1-sweep)   : 112.42 ms
 === Real-world structured keys (top 16 bits shared) (N=20000000, 76 MB) ===
-  std::sort (introsort)          : 966.775 ms
-  LSD Radix (standard, deadhead) : 256.083 ms
-  LSD Radix (backhaul pipelined) : 126.276 ms
-  LSD Radix (backhaul 1-sweep)   : 90.1726 ms
+  std::sort (introsort)          : 948.752 ms
+  LSD Radix (standard, deadhead) : 242.871 ms
+  LSD Radix (backhaul pipelined) : 125.637 ms
+  LSD Radix (backhaul 1-sweep)   : 88.258 ms
 === Sort + Downstream Group Reduction (N=20000000) ===
-  Sort + separate post-pass (deadhead): 102.066 ms (groups=65536)
-  Sort fused w/ backhaul reduction    : 109.195 ms (groups=65536)
+  Sort + separate post-pass (deadhead): 100.749 ms (groups=65536)
+  Sort fused w/ backhaul reduction    : 95.0545 ms (groups=65536)
 
 >>> 3/3 Frequency Binning vs ARM64 NEON SIMD vs Circle vs Wave-FFT
 ./build/binning_vs_neon_sort
@@ -44,52 +44,59 @@ adversarial_trap     | 117.55ms |  52.19ms |  23.59ms |  17.45ms |  17.94ms |  1
 === Small Scale (N=256, U=256) ===
   Exact Binning (O(N+U))                     0.002 ms  [OK]
   Cascaded Binning / Backhaul Radix          0.001 ms  [OK]
+  Tiered MSD Cascade + NEON Hybrid           0.002 ms  [OK]
   ARM64 NEON SIMD Sort (O(N log N))          0.003 ms  [OK]
   std::sort Introsort (O(N log N))           0.004 ms  [OK]
-  Circle Sort (O(N log^2 N))                 0.021 ms  [OK]
-  Wave-FFT Spectrometer (O(NU+UlogU))        0.677 ms  [OK]
+  Circle Sort (O(N log^2 N))                 0.020 ms  [OK]
+  Wave-FFT Spectrometer (O(NU+UlogU))        0.680 ms  [OK]
 
 === Small Scale (N=1024, U=1024) ===
   Exact Binning (O(N+U))                     0.006 ms  [OK]
-  Cascaded Binning / Backhaul Radix          0.005 ms  [OK]
+  Cascaded Binning / Backhaul Radix          0.004 ms  [OK]
+  Tiered MSD Cascade + NEON Hybrid           0.012 ms  [OK]
   ARM64 NEON SIMD Sort (O(N log N))          0.013 ms  [OK]
-  std::sort Introsort (O(N log N))           0.021 ms  [OK]
-  Circle Sort (O(N log^2 N))                 0.103 ms  [OK]
-  Wave-FFT Spectrometer (O(NU+UlogU))       12.650 ms  [OK]
+  std::sort Introsort (O(N log N))           0.022 ms  [OK]
+  Circle Sort (O(N log^2 N))                 0.102 ms  [OK]
+  Wave-FFT Spectrometer (O(NU+UlogU))       16.628 ms  [OK]
 
 === Small Scale (N=4096, U=4096) ===
-  Exact Binning (O(N+U))                     0.025 ms  [OK]
-  Cascaded Binning / Backhaul Radix          0.016 ms  [OK]
-  ARM64 NEON SIMD Sort (O(N log N))          0.067 ms  [OK]
-  std::sort Introsort (O(N log N))           0.131 ms  [OK]
-  Circle Sort (O(N log^2 N))                 0.566 ms  [OK]
-  Wave-FFT Spectrometer (O(NU+UlogU))      184.864 ms  [OK]
+  Exact Binning (O(N+U))                     0.051 ms  [OK]
+  Cascaded Binning / Backhaul Radix          0.064 ms  [OK]
+  Tiered MSD Cascade + NEON Hybrid           0.072 ms  [OK]
+  ARM64 NEON SIMD Sort (O(N log N))          0.115 ms  [OK]
+  std::sort Introsort (O(N log N))           0.221 ms  [OK]
+  Circle Sort (O(N log^2 N))                 1.244 ms  [OK]
+  Wave-FFT Spectrometer (O(NU+UlogU))      189.037 ms  [OK]
 
 === N=1M, U=1,024 (10-bit, L1 bins) ===
-  Exact Binning (O(N+U))                     0.417 ms  [OK]
-  Cascaded Binning / Backhaul Radix          4.874 ms  [OK]
-  ARM64 NEON SIMD Sort (O(N log N))         30.549 ms  [OK]
-  std::sort Introsort (O(N log N))          30.571 ms  [OK]
+  Exact Binning (O(N+U))                     0.430 ms  [OK]
+  Cascaded Binning / Backhaul Radix          4.555 ms  [OK]
+  Tiered MSD Cascade + NEON Hybrid           0.514 ms  [OK]
+  ARM64 NEON SIMD Sort (O(N log N))         29.929 ms  [OK]
+  std::sort Introsort (O(N log N))          30.658 ms  [OK]
 
 === N=1M, U=65,536 (16-bit, L2 bins) ===
-  Exact Binning (O(N+U))                     1.415 ms  [OK]
-  Cascaded Binning / Backhaul Radix          4.142 ms  [OK]
-  ARM64 NEON SIMD Sort (O(N log N))         29.665 ms  [OK]
-  std::sort Introsort (O(N log N))          49.575 ms  [OK]
+  Exact Binning (O(N+U))                     1.319 ms  [OK]
+  Cascaded Binning / Backhaul Radix          4.096 ms  [OK]
+  Tiered MSD Cascade + NEON Hybrid           1.376 ms  [OK]
+  ARM64 NEON SIMD Sort (O(N log N))         30.163 ms  [OK]
+  std::sort Introsort (O(N log N))          49.240 ms  [OK]
 
 === N=1M, U=1,000,000 (20-bit, L3 bins) ===
-  Exact Binning (O(N+U))                     6.341 ms  [OK]
-  Cascaded Binning / Backhaul Radix          5.197 ms  [OK]
-  ARM64 NEON SIMD Sort (O(N log N))         30.340 ms  [OK]
-  std::sort Introsort (O(N log N))          57.092 ms  [OK]
+  Exact Binning (O(N+U))                     6.237 ms  [OK]
+  Cascaded Binning / Backhaul Radix          4.967 ms  [OK]
+  Tiered MSD Cascade + NEON Hybrid          14.270 ms  [OK]
+  ARM64 NEON SIMD Sort (O(N log N))         30.176 ms  [OK]
+  std::sort Introsort (O(N log N))          56.072 ms  [OK]
 
 === N=1M, U=4.29B (full 32-bit random) ===
   Exact Binning (O(N+U))                       N/A      [needs 16 GB table for U=2^32!]
-  Cascaded Binning / Backhaul Radix          4.691 ms  [OK]
-  ARM64 NEON SIMD Sort (O(N log N))         29.870 ms  [OK]
-  std::sort Introsort (O(N log N))          55.727 ms  [OK]
+  Cascaded Binning / Backhaul Radix          4.368 ms  [OK]
+  Tiered MSD Cascade + NEON Hybrid          14.806 ms  [OK]
+  ARM64 NEON SIMD Sort (O(N log N))         30.111 ms  [OK]
+  std::sort Introsort (O(N log N))          54.813 ms  [OK]
 
 === Scaling Proof (Full 32-bit U=2^32: O(N) vs O(N log N)) ===
-  N= 1000000 | Cascaded Binning (Radix):   4.353 ms (4.353 ns/item) | SIMD/NEON:  29.513 ms (29.513 ns/item) | std::sort:  55.500 ms
-  N= 5000000 | Cascaded Binning (Radix):  23.788 ms (4.758 ns/item) | SIMD/NEON: 183.906 ms (36.781 ns/item) | std::sort: 311.069 ms
-  N=20000000 | Cascaded Binning (Radix): 114.882 ms (5.744 ns/item) | SIMD/NEON: 785.790 ms (39.289 ns/item) | std::sort: 1396.089 ms
+  N= 1000000 | LSD Radix:   4.467 ms (4.467 ns) | MSD+NEON (in-place):  14.292 ms (14.292 ns) | NEON:  30.310 ms | std::sort:  54.905 ms
+  N= 5000000 | LSD Radix:  24.195 ms (4.839 ns) | MSD+NEON (in-place): 122.396 ms (24.479 ns) | NEON: 173.413 ms | std::sort: 305.657 ms
+  N=20000000 | LSD Radix: 122.245 ms (6.112 ns) | MSD+NEON (in-place): 472.037 ms (23.602 ns) | NEON: 776.136 ms | std::sort: 1365.827 ms
